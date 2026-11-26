@@ -1,12 +1,24 @@
-const slidesWrapper = document.querySelector("#slides-wrapper");
-const slides = document.querySelectorAll(".slide");
-const dots = document.querySelectorAll(".dot");
-const prevButton = document.querySelector("#prev-slide");
-const nextButton = document.querySelector("#next-slide");
+const menuToggle = document.getElementById('menu-toggle');
+const mainNav = document.getElementById('main-nav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+}
+
+const slidesWrapper = document.getElementById('slides-wrapper');
+const slides = document.querySelectorAll('.slide');
+const prevBtn = document.getElementById('prev-slide');
+const nextBtn = document.getElementById('next-slide');
+const dots = document.querySelectorAll('.dot');
 
 let currentIndex = 0;
 
-function goToSlide(index) {
+function updateSlider(index) {
+  if (!slidesWrapper || slides.length === 0) return;
+
   if (index < 0) {
     currentIndex = slides.length - 1;
   } else if (index >= slides.length) {
@@ -15,33 +27,28 @@ function goToSlide(index) {
     currentIndex = index;
   }
 
-  slidesWrapper.style.transform = "translateX(-" + currentIndex * 100 + "%)";
+  slidesWrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-  dots.forEach(function (dot, i) {
-    dot.classList.toggle("active", i === currentIndex);
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === currentIndex);
+  });
+
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentIndex);
   });
 }
 
-if (prevButton && nextButton) {
-  prevButton.addEventListener("click", function () {
-    goToSlide(currentIndex - 1);
-  });
-
-  nextButton.addEventListener("click", function () {
-    goToSlide(currentIndex + 1);
-  });
+if (prevBtn) {
+  prevBtn.addEventListener('click', () => updateSlider(currentIndex - 1));
 }
 
-dots.forEach(function (dot) {
-  dot.addEventListener("click", function () {
+if (nextBtn) {
+  nextBtn.addEventListener('click', () => updateSlider(currentIndex + 1));
+}
+
+dots.forEach((dot) => {
+  dot.addEventListener('click', () => {
     const index = Number(dot.dataset.index);
-    goToSlide(index);
+    updateSlider(index);
   });
 });
-
-
-setInterval(function () {
-  goToSlide(currentIndex + 1);
-}, 6000);
-
-
