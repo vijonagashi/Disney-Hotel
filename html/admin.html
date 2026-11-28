@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Disney Hotel</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <main>
+    
+    <img class="logo" src="../img/logo.png" alt="">
+    <a href="rooms.html">Back to website</a>
+
+    <h1>Admin Panel</h1>
+    <h2>Add a Room</h2>
+
+    <form id="room-form">
+      <label class="field">
+        Room name
+        <input type="text" name="roomName" maxlength="60" required>
+      </label>
+
+      <label class="field">
+        Room number
+        <input type="text" name="roomNumber" maxlength="15" required>
+      </label>
+
+      <label class="field">
+        Room type
+        <select name="roomType" required>
+          <option value="">Choose a type</option>
+          <option>Classic</option>
+          <option>Deluxe</option>
+          <option>Family</option>
+          <option>Suite</option>
+        </select>
+      </label>
+
+      <label class="field">
+        Price per night (€)
+        <input type="number" name="price" min="1" max="100000" step="0.01" required>
+      </label>
+    </form>
+  </main>
+</body>
+</html>
