@@ -41,7 +41,64 @@
         Price per night (€)
         <input type="number" name="price" min="1" max="100000" step="0.01" required>
       </label>
+
+     <label class="field">
+  Guests
+  <input type="number" name="capacity" min="1" max="20" required>
+</label>
+
+<label class="field">
+  Status
+  <select name="status">
+    <option value="available">Available</option>
+    <option value="occupied">Occupied</option>
+    <option value="maintenance">Maintenance</option>
+  </select>
+</label>
+
+      <label class="full-width">Description
+        <textarea name="description" rows="2" maxlength="500"></textarea>
+      </label>
+
+      <div class="full-width form-buttons">
+        <button type="submit" class="save-button">Save Room</button>
+        <button id="cancel-edit" type="button" hidden>Cancel</button>
+      </div>
     </form>
+
+
+
+    <p id="message" role="status"></p>
+
+    <h2 id="rooms-title">Hotel Rooms</h2>
+    <p id="empty-state">No rooms yet.</p>
+
+    <div
+      class="table-container"
+      id="room-table"
+      role="region"
+      aria-labelledby="rooms-title"
+      tabindex="0"
+      hidden
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Room</th>
+            <th scope="col">Number</th>
+            <th scope="col">Type</th>
+            <th scope="col">Price / night</th>
+            <th scope="col">Guests</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="room-list"></tbody>
+      </table>
+    </div>
   </main>
+
+  <script src="../js/admin.js"></script>
 </body>
 </html>
