@@ -1,4 +1,3 @@
-// Show / Hide Password
 const passwordButtons = document.querySelectorAll(".password-button");
 
 passwordButtons.forEach(function (button) {
@@ -13,8 +12,6 @@ passwordButtons.forEach(function (button) {
 });
 
 const message = document.querySelector("#message");
-
-// Sign In
 const loginForm = document.querySelector("#login-form");
 
 if (loginForm) {
@@ -31,10 +28,9 @@ if (loginForm) {
       return;
     }
 
-    // Hyrja demonstrative e adminit
     if (username === "admin") {
       if (password === "admin") {
-        window.location.href = "../html/admin.html";
+        window.location.href = "admin.html";
       } else {
         message.textContent = "Incorrect admin password.";
       }
@@ -43,19 +39,16 @@ if (loginForm) {
     }
 
     if (password.length < 8) {
-      message.textContent =
-        "Password must contain at least 8 characters.";
+      message.textContent = "Password must contain at least 8 characters.";
       return;
     }
 
-    // Kalimi demonstrues ne faqen kryesore
-    window.location.href = "index.html";
+    window.location.href = "home.html";
   });
 
   loginForm.addEventListener("input", clearMessage);
 }
 
-// Sign Up
 const registerForm = document.querySelector("#register-form");
 
 if (registerForm) {
@@ -82,8 +75,7 @@ if (registerForm) {
     }
 
     if (password.value.length < 8) {
-      message.textContent =
-        "Password must contain at least 8 characters.";
+      message.textContent = "Password must contain at least 8 characters.";
       password.focus();
       return;
     }
@@ -94,13 +86,12 @@ if (registerForm) {
       return;
     }
 
-    window.location.href = "../html/index.html";
+    window.location.href = "home.html";
   });
 
   registerForm.addEventListener("input", clearMessage);
 }
 
-// Pastron mesazhin kur korrigjohen te dhenat
 function clearMessage() {
   message.textContent = "";
   message.classList.remove("error");
