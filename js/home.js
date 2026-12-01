@@ -1,3 +1,4 @@
+
 const menuToggle = document.getElementById('menu-toggle');
 const mainNav = document.getElementById('main-nav');
 
@@ -50,22 +51,5 @@ dots.forEach((dot) => {
   dot.addEventListener('click', () => {
     const index = Number(dot.dataset.index);
     updateSlider(index);
-  });
-});
-
-
-
-const faqButtons = document.querySelectorAll(".faq-question");
-
-faqButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const item = button.parentElement;
-    const icon = button.querySelector(".faq-icon");
-    const isOpen = item.classList.toggle("open");
-
-    button.setAttribute("aria-expanded", isOpen);
-    if (icon) {
-      icon.textContent = isOpen ? "−" : "+";
-    }
   });
 });
