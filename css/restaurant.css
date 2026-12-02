@@ -1,0 +1,149 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fcf6f8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fffafb;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 76px;
+    padding: 0 40px;
+}
+
+.logo img {
+    width: 120px;
+    height: 62px;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.main-nav a {
+    color: #7d6370;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 4px;
+}
+
+.main-nav a:hover,
+.main-nav a[aria-current="page"] {
+    color: #bd6686;
+    border-bottom: 2px solid #bd6686;
+}
+
+
+.profile-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 30px;
+    gap: 2px;
+}
+
+.profile-link img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.profile-link span {
+    font-size: 12px;
+}
+
+
+.restaurant-hero {
+    min-height: calc(100svh - 76px);
+    background: linear-gradient(
+        rgba(35, 20, 29, 0.45),
+        rgba(35, 20, 29, 0.45)
+    ), url("../img/restaurant.png") center/cover no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font: 56px Georgia, serif;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    font-size: 15px;
+}
+
+
+.button {
+    background: #bd6686;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #bd6686;
+    }
+
+    .main-nav {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #fffafb;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .main-nav.open {
+        display: flex;
+    }
+
+    .profile-link {
+        margin-left: 0;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
