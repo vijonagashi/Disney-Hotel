@@ -19,9 +19,15 @@ a {
     color: inherit;
 }
 
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
 h1, h2, h3 {
     font-family: Georgia, serif;
     font-weight: normal;
+    margin: 0;
 }
 
 .container {
@@ -37,7 +43,6 @@ h1, h2, h3 {
     position: sticky;
     top: 0;
     z-index: 100;
-    width: 100%;
     background: rgba(255, 250, 251, 0.96);
     border-bottom: 1px solid #f0e4e9;
 }
@@ -63,45 +68,37 @@ h1, h2, h3 {
     gap: 26px;
 }
 
-.main-nav a:not(.profile-link) {
-    padding: 8px 4px;
+.main-nav a {
     color: #7d6370;
     font-size: 13px;
     font-weight: bold;
-    border-bottom: 2px solid transparent;
-    transition: 0.2s;
+    padding: 8px 4px;
 }
 
-.main-nav a:not(.profile-link):hover,
+.main-nav a:hover,
 .main-nav a[aria-current="page"] {
     color: #bd6686;
-    border-bottom-color: #bd6686;
+    border-bottom: 2px solid #bd6686;
 }
-
 
 
 .profile-link {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-    margin-left: 45px;
-    font-size: 13px;
-    font-weight: bold;
-    color: #7d6370;
+    margin-left: 30px;
+    gap: 2px;
 }
 
 .profile-link img {
-    width: 35px;
-    height: 35px;
-    object-fit: cover;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
 }
 
-.profile-link:hover {
-    color: #bd6686;
+.profile-link span {
+    font-size: 12px;
 }
-
 
 
 .menu-toggle {
@@ -109,12 +106,10 @@ h1, h2, h3 {
     padding: 8px 12px;
     border: 1px solid #f0e4e9;
     border-radius: 7px;
-    background: white;
+    background: #ffffff;
     color: #9e4c6b;
     font-size: 18px;
-    cursor: pointer;
 }
-
 
 
 .restaurant-hero {
@@ -156,6 +151,10 @@ h1, h2, h3 {
     font-weight: bold;
 }
 
+.button:disabled {
+    cursor: default;
+}
+
 
 .restaurant-about,
 .opening-hours {
@@ -167,16 +166,22 @@ h1, h2, h3 {
     color: #bd6686;
     font-size: 12px;
     letter-spacing: 2px;
+    margin: 0 0 10px;
 }
 
 h2 {
     font-size: 32px;
+    margin-bottom: 20px;
 }
 
 .restaurant-about p {
     max-width: 650px;
     margin: auto;
     line-height: 1.8;
+}
+
+.restaurant-about .eyebrow {
+    margin-bottom: 10px;
 }
 
 
@@ -217,9 +222,15 @@ h2 {
     padding: 20px;
 }
 
+.menu-content h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
 .menu-content p {
     font-size: 14px;
     color: #7d6370;
+    line-height: 1.6;
 }
 
 .price {
@@ -233,6 +244,16 @@ h2 {
     background: white;
 }
 
+.hours-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.hours-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #7d6370;
+}
 
 
 .site-footer {
@@ -304,16 +325,7 @@ h2 {
 }
 
 
-
 @media (max-width: 900px) {
-
-    .main-nav {
-        gap: 18px;
-    }
-
-    .profile-link {
-        margin-left: 20px;
-    }
 
     .menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -321,17 +333,12 @@ h2 {
 
     .footer-inner {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
     }
 }
 
 
 @media (max-width: 768px) {
-
-    .container {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
 
     .menu-toggle {
         display: inline-flex;
@@ -346,7 +353,7 @@ h2 {
         flex-direction: column;
         align-items: flex-start;
         padding: 16px 24px;
-        background: white;
+        background: #ffffff;
         border-bottom: 1px solid #f0e4e9;
         gap: 12px;
     }
@@ -391,17 +398,8 @@ h2 {
         grid-template-columns: 1fr;
         gap: 20px;
     }
-
-    .footer-inner {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding-bottom: 30px;
-    }
-
-    .site-footer {
-        padding-top: 30px;
-    }
 }
+
 
 
 @media (max-width: 480px) {
@@ -412,10 +410,6 @@ h2 {
 
     .menu-card img {
         height: 190px;
-    }
-
-    .logo img {
-        width: 110px;
     }
 
     .button {
