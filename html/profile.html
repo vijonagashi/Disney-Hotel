@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Disney Hotel</title>
+
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/profile.css">
+    <script src="../js/profile.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="home.html" class="logo">
+                <img src="../img/logo.png" alt="Disney Hotel">
+            </a>
+
+            <button type="button" class="menu-toggle"
+                id="menu-toggle" aria-label="Toggle menu"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="main-nav" id="main-nav">
+                <a href="home.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="restaurant.html">Restaurant</a>
+
+                <a href="profile.html" class="profile-link"
+                    aria-current="page">
+                    <img src="../img/user.png" alt="User profile">
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="profile-banner">
+            <h1>My Profile</h1>
+            <p>Welcome to your personal space.</p>
+        </section>
+
+        <section class="container profile-section">
+
+            <div class="user-card">
+
+                <img src="../img/user.png" alt="Profile picture">
+
+                <h2 id="profile-name">Guest</h2>
+
+                <p>Disney Hotel Guest</p>
+
+                <button type="button" id="logout-btn">
+                    Sign Out
+                </button>
+
+            </div>
+
+            
+<div class="information-card">
+
+    <h2>Personal Information</h2>
+
+    <div class="detail">
+        <span>First Name</span>
+        <p id="first-name"></p>
+    </div>
+
+    <div class="detail">
+        <span>Last Name</span>
+        <p id="last-name"></p>
+    </div>
+
+    <div class="detail">
+        <span>Email Address</span>
+        <p id="email"></p>
+    </div>
+
+    <div class="detail">
+        <span>Country</span>
+        <p id="country"></p>
+    </div>
+
+</div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+
+            <div class="footer-brand">
+                <img src="../img/logo.png" alt="Disney Hotel">
+                <p>A peaceful, family-friendly retreat designed
+                    for comfort and timeless hospitality.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <a href="home.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="rooms.html">Rooms</a>
+                <a href="restaurant.html">Restaurant</a>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>Royal Garden Avenue, Suite 12</p>
+                <p>hello@disneyhotel.com</p>
+                <p>+383 44 000 000</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Disney Hotel.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
